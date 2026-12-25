@@ -1,0 +1,21 @@
+name: Fix file names
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fix.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f "index (2).html" ]; then
+            git mv -f "index (2).html" index.html
+            git mv -f "Akshad_Giri_Resume (2).pdf" Akshad_Giri_Resume.pdf
+            git config user.name "Akshad Giri"
+            git config user.email "158986257+AkshadGiri@users.noreply.github.com"
+            git commit -m "Use the new 3D portfolio"
+            git push
+          fi
